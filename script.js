@@ -1,17 +1,29 @@
-// Number counting animation: 3, 195, 24
-document.querySelectorAll('.count').forEach(el=>{
-  let target=+el.dataset.target, n=0;
-  let timer=setInterval(()=>{
-    n+=Math.ceil(target/60);
-    if(n>=target){n=target;clearInterval(timer);}
-    el.textContent=n+'+';
-  },25);
+// 3+, 195+, 24+ number counting animation
+document.querySelectorAll('.count').forEach(function(el) {
+  var target = parseInt(el.getAttribute('data-target'));
+  var n = 0;
+  var timer = setInterval(function() {
+    n += Math.ceil(target / 60);
+    if (n >= target) {
+      n = target;
+      clearInterval(timer);
+    }
+    el.textContent = n + '+';
+  }, 25);
 });
 
-// Scroll korle section gula aste aste ashbe
-let observer=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+// Menu click korle smooth scroll hobe
+document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    var id = link.getAttribute('href');
+    if (id.length > 1) {
+      var section = document.querySelector(id);
+      if (section) {
+        e.preventDefault();
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
 });
-document.querySelectorAll('section,.card').forEach(el=>{
-  el.classList.add('reveal');observer.observe(el);
-});
+
+console.log('AHR Creatives loaded');
