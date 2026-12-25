@@ -38,3 +38,22 @@ footer{text-align:center;padding:35px 0;color:#8fa6cf}
 .modal iframe{width:min(960px,100%);aspect-ratio:16/9;border:0;border-radius:18px}
 .close{position:absolute;top:22px;right:28px;font-size:34px;color:#fff;cursor:pointer}
 @media(max-width:800px){.hero{grid-template-columns:1fr}h1{font-size:42px}.grid{grid-template-columns:1fr}}
+/* Strong Moving Background */
+.bg{
+background:
+repeating-linear-gradient(45deg,rgba(138,255,158,.07) 0 2px,transparent 2px 55px),
+linear-gradient(120deg,#000000,#052e16,#000000,#14532d,#000000) !important;
+background-size:78px 78px,300% 300% !important;
+animation:ahrMove 7s linear infinite !important;
+}
+@keyframes ahrMove{
+0%{background-position:0 0,0% 50%}
+100%{background-position:156px 156px,100% 50%}
+}
+.b1{background:#22c55e !important;opacity:.55 !important}
+.b2{background:#a3e635 !important;opacity:.45 !important}
+.blob{animation:ahrFloat2 6s ease-in-out infinite !important}
+@keyframes ahrFloat2{
+0%,100%{transform:translate(0,0) scale(1)}
+50%{transform:translate(140px,90px) scale(1.3)}
+}
