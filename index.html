@@ -75,7 +75,94 @@
 <h2>About Me</h2>
 <p class="sub">I am HABIBUR, a video editor and motion designer. I am currently studying in Honours 2nd Year in the Geography Department, and alongside my studies, I create professional video content for creators and brands. I believe a good edit is not only about effects, it is about holding attention from the first second to the last.</p>
 </section>
+<section class="ahr-sec">
+<p class="ahr-tag">● REVIEWS</p>
+<h2 class="ahr-h">WHAT CLIENTS SAY</h2>
+<div class="ahr-card">
+<div class="ahr-quote">“</div>
+<p id="ahrText"></p>
+<b id="ahrName"></b>
+<small id="ahrRole"></small>
+<div class="ahr-nav">
+<button onclick="ahrSlide(-1)">←</button>
+<div id="ahrDots"></div>
+<button onclick="ahrSlide(1)">→</button>
+</div>
+</div>
+</section>
 
+<section class="ahr-sec" id="start">
+<p class="ahr-tag">● GET IN TOUCH</p>
+<h2 class="ahr-h">START A PROJECT</h2>
+<p class="ahr-sub">Have a video project in mind? Let's create something worth watching.</p>
+<form class="ahr-form" onsubmit="ahrSend(event)">
+<div><label>YOUR NAME *</label><input id="fName" required placeholder="John Doe"></div>
+<div><label>YOUR EMAIL *</label><input id="fEmail" type="email" required placeholder="john@company.com"></div>
+<div><label>COMPANY / BRAND (OPTIONAL)</label><input id="fBrand" placeholder="Brand Name"></div>
+<div><label>PROJECT TYPE (OPTIONAL)</label>
+<select id="fType">
+<option>Select project type</option>
+<option>Talking Head Video</option>
+<option>Podcast Video</option>
+<option>Short-form Video</option>
+<option>Documentary Video</option>
+<option>Real Estate Video</option>
+<option>Promotional Ads Video</option>
+<option>Other</option>
+</select></div>
+<div class="ahr-full"><label>PROJECT DETAILS (OPTIONAL)</label><textarea id="fDetails" placeholder="Tell me about your goals, target audience, deadline, and footage details..."></textarea></div>
+<button class="ahr-full ahr-send">GET IN TOUCH →</button>
+</form>
+</section>
+
+<style>
+.ahr-sec{max-width:1150px;margin:auto;padding:60px 22px}
+.ahr-tag{color:#8aff9e;font-weight:800;letter-spacing:2px}
+.ahr-h{font-size:44px;margin:12px 0 30px;color:#fff}
+.ahr-sub{color:#cbd5e1;margin:-18px 0 30px}
+.ahr-card{background:#1b1b1b;border:1px solid #333;border-radius:20px;padding:45px;transition:.3s}
+.ahr-card:hover{border-color:#8aff9e}
+.ahr-quote{color:#8aff9e;font-size:55px;line-height:.6;font-weight:900}
+#ahrText{font-size:25px;font-weight:700;line-height:1.5;color:#fff;min-height:120px;margin:20px 0}
+#ahrName{display:block;color:#fff}
+#ahrRole{color:#aaa}
+.ahr-nav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #333;margin-top:30px;padding-top:22px}
+.ahr-nav button{background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:10px 16px;cursor:pointer}
+.ahr-nav button:hover{border-color:#8aff9e;color:#8aff9e}
+#ahrDots{display:flex;gap:8px}
+#ahrDots span{width:8px;height:8px;border-radius:99px;background:#444;transition:.3s}
+#ahrDots span.on{width:34px;background:#8aff9e}
+.ahr-form{background:#1b1b1b;border:1px solid #333;border-radius:20px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.ahr-form label{display:block;color:#fff;font-weight:800;font-size:13px;margin-bottom:9px}
+.ahr-form input,.ahr-form select,.ahr-form textarea{width:100%;background:#111;border:1px solid #333;border-radius:9px;color:#fff;padding:15px;font:inherit}
+.ahr-form textarea{min-height:130px}
+.ahr-full{grid-column:1/-1}
+.ahr-send{background:#8aff9e;color:#000;border:0;border-radius:9px;padding:17px;font-weight:900;cursor:pointer}
+@media(max-width:700px){.ahr-form{grid-template-columns:1fr}.ahr-card{padding:28px}#ahrText{font-size:20px}.ahr-h{font-size:34px}}
+</style>
+
+<script>
+const ahrReviews=[
+{t:"AHR Creatives is efficient and quick. They edit my videos with great quality and fast delivery. Highly recommend for any video editing and designing work.",n:"Verified Client",r:"YouTube Creator"},
+{t:"They transformed our podcast content. Clean pacing, smart cuts, captions, and subtle motion that never feels overdone.",n:"Podcast Client",r:"Media Brand"},
+{t:"For our documentary, AHR Creatives worked on pacing, emotion, and storytelling. The final result was better than I imagined.",n:"Documentary Client",r:"Verified Client"},
+{t:"I have worked with editors, but AHR Creatives is different. They understand where to cut, when to add movement, and how to keep viewers watching.",n:"Verified Client",r:"Content Creator"}
+];
+let ahrI=0;
+function ahrShow(){
+ahrText.textContent=ahrReviews[ahrI].t;
+ahrName.textContent=ahrReviews[ahrI].n;
+ahrRole.textContent=ahrReviews[ahrI].r;
+ahrDots.innerHTML=ahrReviews.map((_,i)=>`<span class="${i==ahrI?'on':''}"></span>`).join('');
+}
+function ahrSlide(d){ahrI=(ahrI+d+ahrReviews.length)%ahrReviews.length;ahrShow()}
+ahrShow();setInterval(()=>ahrSlide(1),5000);
+function ahrSend(e){
+e.preventDefault();
+let msg=`Hello AHR Creatives! I want to start a project.%0A%0AName: ${fName.value}%0AEmail: ${fEmail.value}%0ABrand: ${fBrand.value}%0AProject Type: ${fType.value}%0ADetails: ${fDetails.value}`;
+window.open("https://wa.me/8801780495163?text="+msg,"_blank");
+}
+</script>
 <section>
 <div class="contact">
 <h2>Upgrade Your Content</h2>
